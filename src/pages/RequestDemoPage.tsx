@@ -214,8 +214,8 @@ export function RequestDemoPage() {
                   <Icon name="shield" size={14} />
                   <span>Strict bilateral NDA &amp; enterprise data security</span>
                 </div>
-                <a href="tel:+9108041228900" className="demo-side-phone-link">
-                  <Icon name="phone" size={12} /> +91 (080) 4122-8900
+                <a href="tel:+918041228900" className="demo-side-phone-link">
+                  <Icon name="phone" size={12} /> +91 80 4122-8900
                 </a>
               </div>
             </div>

@@ -1190,6 +1190,7 @@ function PriceEstimator() {
   const { isIndia, currencySymbol, formatSetup } = useCurrency();
   const [plan, setPlan] = useState<"standard" | "professional" | "enterprise">("standard");
   const [users, setUsers] = useState(75);
+  const rangeProgress = Math.min(100, Math.max(0, ((users - 1) / 999) * 100));
 
   const price = useMemo(() => {
     if (plan === "enterprise") return 0;
@@ -1378,6 +1379,9 @@ function PriceEstimator() {
               min="1"
               max="1000"
               value={users}
+              style={{
+                background: `linear-gradient(90deg, #004B49 0 ${rangeProgress}%, #E5EAEA ${rangeProgress}% 100%)`,
+              }}
               onChange={(e) => setUsers(Number(e.target.value))}
             />
             <div className="range-labels">

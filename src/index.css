@@ -8127,7 +8127,7 @@ footer {
 /* Ensure all input types have the exact same 48px height, 10px radius, 1.5px border */
 .demo-modal-card .demo-field-wrap input[type="text"],
 .demo-modal-card .demo-field-wrap input[type="email"],
-.demo-modal-card .demo-field-wrap input[type="tel"] {
+.demo-modal-card .demo-field-wrap input[type="tel"]:not(.phone-national-input) {
   width: 100%;
   height: 48px !important;
   min-height: 48px !important;
@@ -8145,23 +8145,23 @@ footer {
   outline: none !important;
 }
 
-.demo-modal-card .demo-field-wrap input:hover:not(:disabled) {
+.demo-modal-card .demo-field-wrap input:hover:not(:disabled):not(.phone-national-input) {
   border-color: #cbd5e1 !important;
 }
 
-.demo-modal-card .demo-field-wrap input:focus {
+.demo-modal-card .demo-field-wrap input:focus:not(.phone-national-input) {
   border-color: #004B49 !important;
   box-shadow: 0 0 0 3px rgba(0, 75, 73, 0.12) !important;
   background: #ffffff !important;
 }
 
-.demo-modal-card .demo-field-wrap input.has-error {
+.demo-modal-card .demo-field-wrap input.has-error:not(.phone-national-input) {
   border-color: #ef4444 !important;
   background-color: #fef2f2 !important;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12) !important;
 }
 
-.demo-modal-card .demo-field-wrap input::placeholder {
+.demo-modal-card .demo-field-wrap input:not(.phone-national-input)::placeholder {
   color: #94a3b8 !important;
   font-weight: 450 !important;
 }
@@ -14150,7 +14150,9 @@ footer .footer-bottom {
 }
 
 .thank-you-card h1 {
-  margin: 0 0 10px;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto 10px;
   font-size: 32px;
   color: var(--ink);
 }

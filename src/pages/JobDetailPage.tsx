@@ -496,7 +496,7 @@ export function JobDetailPage() {
                     <Icon name="mail" size={14} /> talent@zentilos.com
                   </a>
                   <a href="tel:+918041228900" className="job-contact-card-link">
-                    <Icon name="phone" size={14} /> +91 (080) 4122-8900
+                    <Icon name="phone" size={14} /> +91 80-4122-8900
                   </a>
                   <div className="job-contact-card-nda">
                     <Icon name="shield" size={12} /> Strict Candidate Confidentiality Observed

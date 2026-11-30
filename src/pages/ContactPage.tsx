@@ -183,7 +183,7 @@ export function ContactPage() {
                 </div>
                 <div className="contact-h-content">
                   <span className="contact-h-label">DIRECT PHONE HELPLINE</span>
-                  <span className="contact-h-main">+91 80 4122 8900</span>
+                  <span className="contact-h-main">+91 80-4122-8900</span>
                   <span className="contact-h-sub">Monday – Saturday: 9:00 AM – 7:00 PM IST</span>
                 </div>
                 <div className="contact-h-arrow">
@@ -199,9 +199,8 @@ export function ContactPage() {
                 <div className="contact-h-content">
                   <span className="contact-h-label">HEADQUARTERS</span>
                   <span className="contact-h-main contact-h-address">
-                    32 1st Floor, 26th Main Rd, Phase 3, Agara Village, 1st Sector, HSR Layout
+                    32 1st Floor, 26th Main Rd, Sector 1, HSR Layout, Bangalore, Karnataka
                   </span>
-                  <span className="contact-h-sub">Bengaluru, Karnataka 560102</span>
                 </div>
                 <div className="contact-h-arrow">
                   <Icon name="arrow" size={16} />

@@ -38,6 +38,7 @@
    ========================================================================== */
 .doc-page-wrapper .emp-hero-floating-stage {
   max-width: 1220px;
+  margin-bottom: 0;
 }
 
 .doc-page-wrapper .emp-problem-section {

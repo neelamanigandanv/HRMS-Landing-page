@@ -193,8 +193,8 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialPartnerType = "
             {/* Direct Contact Pill */}
             <div className="partner-form-direct-contact">
               <span className="direct-label">Questions about partnership tiers?</span>
-              <a href="mailto:alliances@zentilos.com" className="direct-email">
-                alliances@zentilos.com <Icon name="arrow" size={14} />
+              <a href="mailto:sales@zentilos.com" className="direct-email">
+                sales@zentilos.com <Icon name="arrow" size={14} />
               </a>
             </div>
 
