@@ -8,6 +8,7 @@ import CtaButtonGroup from "../components/ui/CtaButtonGroup";
 import CustomSelect, { CustomSelectOption } from "../components/ui/CustomSelect";
 import PhoneInput from "../components/common/PhoneInput";
 import { validatePhoneNumber } from "../utils/phoneUtils";
+import { useVisitorCountry } from "../context/VisitorCountryContext";
 import { getJobById, JobOpening } from "../data/careersData";
 import { buildJobPostingSchema } from "../lib/schema";
 import { submitCareerApplication, uploadResumeFile } from "../services/careersService";
@@ -29,6 +30,7 @@ const EXPERIENCE_OPTIONS: CustomSelectOption[] = [
 ];
 
 export function JobDetailPage() {
+  const { nameExamples } = useVisitorCountry();
   const { jobId } = useParams<{ jobId: string }>();
   const job = jobId ? getJobById(jobId) : undefined;
   const [copied, setCopied] = useState(false);
@@ -686,7 +688,7 @@ export function JobDetailPage() {
                             type="text"
                             value={fullName}
                             onChange={(e) => setFullName(e.target.value)}
-                            placeholder="e.g. Anandita Sen"
+                            placeholder={nameExamples.fullName}
                             className={formErrors.fullName ? "error" : ""}
                             required
                           />

@@ -142,6 +142,13 @@
   text-overflow: ellipsis;
 }
 
+.contact-h-main.contact-h-address {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
 .contact-h-sub {
   font-size: 0.8125rem;
   color: #6a677e;

@@ -6,6 +6,7 @@ import {
   useCallback,
   ReactNode,
 } from "react";
+import { useVisitorCountry } from "./VisitorCountryContext";
 
 export type CurrencyType = "INR" | "USD";
 
@@ -121,6 +122,7 @@ function detectIsIndia(): boolean {
 }
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
+  const { country, countryCode, detectionSource } = useVisitorCountry();
   const [isIndia, setIsIndia] = useState<boolean>(() => detectIsIndia());
   const [currency, setCurrencyState] = useState<CurrencyType>(() => (detectIsIndia() ? "INR" : "USD"));
 
@@ -138,52 +140,34 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     setCurrency(currency === "INR" ? "USD" : "INR");
   }, [currency, setCurrency]);
 
-  // Non-blocking IP Geolocation verification
   useEffect(() => {
-    // Only attempt IP lookup if the user hasn't explicitly set a preference in localStorage
+    if (detectionSource !== "ip") return;
+
+    let saved: string | null = null;
     try {
-      const saved = localStorage.getItem("zentilos_currency") || localStorage.getItem("lattium_currency");
-      if (saved) return;
+      saved = localStorage.getItem("zentilos_currency") || localStorage.getItem("lattium_currency");
     } catch {
-      // ignore
+      // Use the detected country when local storage is unavailable.
     }
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2000);
+    if (saved === "INR" || saved === "USD") return;
 
-    fetch("https://api.country.is/", { signal: controller.signal })
-      .then((res) => res.json())
-      .then((data) => {
-        clearTimeout(timer);
-        if (data && data.country) {
-          const fromIndia = data.country.toUpperCase() === "IN";
-          setIsIndia(fromIndia);
-          setCurrencyState(fromIndia ? "INR" : "USD");
-        }
-      })
-      .catch(() => {
-        // Fallback to ipapi.co
-        fetch("https://ipapi.co/json/", { signal: controller.signal })
-          .then((res) => res.json())
-          .then((data) => {
-            if (data && data.country_code) {
-              const fromIndia = data.country_code.toUpperCase() === "IN";
-              setIsIndia(fromIndia);
-              setCurrencyState(fromIndia ? "INR" : "USD");
-            }
-          })
-          .catch(() => {
-            // Keep default timezone/locale detection
-          });
-      });
-
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, []);
+    const fromIndia = countryCode === "IN";
+    setIsIndia(fromIndia);
+    setCurrencyState(fromIndia ? "INR" : "USD");
+  }, [countryCode, detectionSource]);
 
   const currencySymbol = isIndia ? "₹" : "$";
+
+  useEffect(() => {
+    console.log("[Visitor locale]", {
+      country: country.name,
+      countryCode,
+      currency,
+      currencySymbol,
+      detectionSource,
+    });
+  }, [country.name, countryCode, currency, currencySymbol, detectionSource]);
 
   /**
    * Formats a given number into the active currency

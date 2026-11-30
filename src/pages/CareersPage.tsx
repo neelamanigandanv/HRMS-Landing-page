@@ -16,6 +16,7 @@ import ApplyModal from "../components/careers/ApplyModal";
 import CustomSelect, { CustomSelectOption } from "../components/ui/CustomSelect";
 import PhoneInput from "../components/common/PhoneInput";
 import { validatePhoneNumber } from "../utils/phoneUtils";
+import { useVisitorCountry } from "../context/VisitorCountryContext";
 import { submitCareerApplication, uploadResumeFile } from "../services/careersService";
 import "./CareersPage.css";
 
@@ -48,6 +49,7 @@ const NOTICE_PERIOD_OPTIONS: CustomSelectOption[] = [
 ];
 
 export function CareersPage() {
+  const { nameExamples } = useVisitorCountry();
   // Active selected job for on-page form (null = General Application)
   const [selectedJob, setSelectedJob] = useState<JobOpening | null>(null);
 
@@ -604,7 +606,7 @@ export function CareersPage() {
                           type="text"
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
-                          placeholder="e.g. Anandita Sen"
+                          placeholder={nameExamples.fullName}
                           className={`careers-form-input ${formErrors.fullName ? "error" : ""}`}
                           required
                         />

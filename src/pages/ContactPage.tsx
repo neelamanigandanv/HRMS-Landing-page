@@ -5,6 +5,7 @@ import Icon from "../components/ui/Icon";
 import CustomSelect from "../components/ui/CustomSelect";
 import PhoneInput from "../components/common/PhoneInput";
 import { validatePhoneNumber, FormValidators } from "../utils/phoneUtils";
+import { useVisitorCountry } from "../context/VisitorCountryContext";
 import { submitEnquiry, NatureOfEnquiry } from "../services/enquiryService";
 import "./ContactPage.css";
 
@@ -23,6 +24,7 @@ const CONTACT_INQUIRY_OPTIONS = [
 ];
 
 export function ContactPage() {
+  const { nameExamples } = useVisitorCountry();
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -175,13 +177,13 @@ export function ContactPage() {
               </a>
 
               {/* Card 2: Phone Helpline */}
-              <a href="tel:+9108041228900" className="contact-h-card">
+              <a href="tel:+918041228900" className="contact-h-card">
                 <div className="contact-h-icon">
                   <Icon name="phone" size={20} />
                 </div>
                 <div className="contact-h-content">
                   <span className="contact-h-label">DIRECT PHONE HELPLINE</span>
-                  <span className="contact-h-main">+91 (080) 4122-8900</span>
+                  <span className="contact-h-main">+91 80 4122 8900</span>
                   <span className="contact-h-sub">Monday – Saturday: 9:00 AM – 7:00 PM IST</span>
                 </div>
                 <div className="contact-h-arrow">
@@ -195,9 +197,11 @@ export function ContactPage() {
                   <Icon name="map-pin" size={20} />
                 </div>
                 <div className="contact-h-content">
-                  <span className="contact-h-label">GLOBAL HEADQUARTERS</span>
-                  <span className="contact-h-main">Platina Tower, BKC, Mumbai</span>
-                  <span className="contact-h-sub">Level 8, G Block, Bandra Kurla Complex 400051</span>
+                  <span className="contact-h-label">HEADQUARTERS</span>
+                  <span className="contact-h-main contact-h-address">
+                    32 1st Floor, 26th Main Rd, Phase 3, Agara Village, 1st Sector, HSR Layout
+                  </span>
+                  <span className="contact-h-sub">Bengaluru, Karnataka 560102</span>
                 </div>
                 <div className="contact-h-arrow">
                   <Icon name="arrow" size={16} />
@@ -261,7 +265,7 @@ export function ContactPage() {
                         <input
                           type="text"
                           required
-                          placeholder="e.g. Kavya Sharma"
+                          placeholder={nameExamples.fullName}
                           value={contactData.name}
                           onChange={(e) => handleChange("name", e.target.value)}
                           onBlur={() => handleBlur("name")}

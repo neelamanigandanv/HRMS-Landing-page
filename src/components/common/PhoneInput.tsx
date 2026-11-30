@@ -2,10 +2,9 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import {
   CountryInfo,
   SUPPORTED_COUNTRIES,
-  detectUserCountry,
-  getCountryByCode,
   formatNationalNumber,
 } from "../../utils/phoneUtils";
+import { useVisitorCountry } from "../../context/VisitorCountryContext";
 import CountryFlag from "./CountryFlag";
 import Icon from "../ui/Icon";
 import "./PhoneInput.css";
@@ -41,14 +40,16 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
   showTriggerFlag = false,
   autoComplete,
 }) => {
-  // 1. Initial country detection (USA if from US, India if from IN, or from value)
+  const { country: visitorCountry } = useVisitorCountry();
+  const countrySelectedManually = useRef(false);
+
   const [selectedCountry, setSelectedCountry] = useState<CountryInfo>(() => {
     // If value already has a country code prefix like +1 or +91
     if (value && value.startsWith("+")) {
       const matched = SUPPORTED_COUNTRIES.find((c) => value.startsWith(c.dialCode));
       if (matched) return matched;
     }
-    return detectUserCountry();
+    return visitorCountry;
   });
 
   const [isOpen, setIsOpen] = useState(false);
@@ -88,6 +89,12 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
       }
     }
   }, [value]);
+
+  useEffect(() => {
+    if (!value && !countrySelectedManually.current) {
+      setSelectedCountry(visitorCountry);
+    }
+  }, [visitorCountry, value]);
 
   // Filter countries for search
   const filteredCountries = useMemo(() => {
@@ -140,6 +147,7 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
 
   // Handle selecting a country
   const handleSelectCountry = (country: CountryInfo) => {
+    countrySelectedManually.current = true;
     setSelectedCountry(country);
     setIsOpen(false);
 

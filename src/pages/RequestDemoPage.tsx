@@ -7,6 +7,7 @@ import Icon from "../components/ui/Icon";
 import CustomSelect from "../components/ui/CustomSelect";
 import PhoneInput from "../components/common/PhoneInput";
 import { validatePhoneNumber, FormValidators } from "../utils/phoneUtils";
+import { useVisitorCountry } from "../context/VisitorCountryContext";
 import { submitEnquiry } from "../services/enquiryService";
 import "./RequestDemoPage.css";
 
@@ -26,6 +27,7 @@ const INTEREST_OPTIONS = [
 
 export function RequestDemoPage() {
   const navigate = useNavigate();
+  const { nameExamples } = useVisitorCountry();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -239,7 +241,7 @@ export function RequestDemoPage() {
                       onChange={(e) => handleChange("name", e.target.value)}
                       onBlur={() => handleBlur("name")}
                       className={submitAttempted && errors.name ? "has-error" : ""}
-                      placeholder="e.g. Kavya Sharma"
+                      placeholder={nameExamples.fullName}
                       aria-invalid={Boolean(submitAttempted && errors.name)}
                     />
                     {submitAttempted && errors.name && (

@@ -5,6 +5,7 @@ import Button from "../ui/Button";
 import CustomSelect, { CustomSelectOption } from "../ui/CustomSelect";
 import PhoneInput from "../common/PhoneInput";
 import { validatePhoneNumber } from "../../utils/phoneUtils";
+import { useVisitorCountry } from "../../context/VisitorCountryContext";
 import { JobOpening } from "../../data/careersData";
 import { submitCareerApplication, uploadResumeFile } from "../../services/careersService";
 
@@ -31,6 +32,7 @@ interface ApplyModalProps {
 }
 
 export default function ApplyModal({ isOpen, onClose, job }: ApplyModalProps) {
+  const { nameExamples } = useVisitorCountry();
   // Form fields
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -331,7 +333,7 @@ export default function ApplyModal({ isOpen, onClose, job }: ApplyModalProps) {
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Anandita Sen"
+                    placeholder={nameExamples.fullName}
                     className={`careers-form-input ${formErrors.fullName ? "error" : ""}`}
                     required
                   />

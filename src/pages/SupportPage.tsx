@@ -8,6 +8,7 @@ import CtaButtonGroup from "@/components/ui/CtaButtonGroup";
 import CustomSelect from "@/components/ui/CustomSelect";
 import { submitSupportTicket, TicketRecord } from "@/services/supportTicketService";
 import { submitEnquiry, uploadSupportAttachment } from "@/services/enquiryService";
+import { useVisitorCountry } from "@/context/VisitorCountryContext";
 import "./SupportPage.css";
 
 type SupportType = "technical" | "product" | "sales";
@@ -73,6 +74,7 @@ const TYPE_CONFIG = {
 };
 
 export default function SupportPage() {
+  const { nameExamples } = useVisitorCountry();
   const location = useLocation();
 
   // Selected support type from Section 2 (synced with form)
@@ -661,7 +663,7 @@ export default function SupportPage() {
                                 ref={fullNameRef}
                                 type="text"
                                 className={`support-input ${formErrors.fullName ? "error" : ""}`}
-                                placeholder="e.g. Ramesh Sharma"
+                                placeholder={nameExamples.fullName}
                                 value={fullName}
                                 onChange={(e) => setFullName(e.target.value)}
                                 required

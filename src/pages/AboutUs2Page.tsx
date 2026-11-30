@@ -612,8 +612,8 @@ export function AboutUs2Page() {
                   <Button to="/request-demo">
                     Schedule a Walkthrough <Icon name="arrow" size={15} />
                   </Button>
-                  <Button to="/about" secondary className="ab2-btn-secondary">
-                    View About Us 1.0
+                  <Button to="/solutions" secondary className="ab2-btn-secondary">
+                    Explore Our Solutions
                   </Button>
                 </div>
               </div>

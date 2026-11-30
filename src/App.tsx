@@ -4,6 +4,7 @@ import ScrollToTop from "./components/common/ScrollToTop";
 import CookieBanner from "./components/common/CookieBanner";
 import { DemoModalProvider } from "./context/DemoModalContext";
 import { CurrencyProvider } from "./context/CurrencyContext";
+import { VisitorCountryProvider } from "./context/VisitorCountryContext";
 import PageLayout from "./components/layout/PageLayout";
 import SEO from "./components/layout/SEO";
 import Button from "./components/ui/Button";
@@ -87,10 +88,11 @@ export function App() {
     <BrowserRouter>
       <ScrollToTop />
       <CookieBanner />
-      <CurrencyProvider>
-        <DemoModalProvider>
-          <Suspense fallback={null}>
-          <Routes>
+      <VisitorCountryProvider>
+        <CurrencyProvider>
+          <DemoModalProvider>
+            <Suspense fallback={null}>
+            <Routes>
             {/* Core & Homepage */}
             <Route path="/" element={<Home />} />
 
@@ -202,10 +204,11 @@ export function App() {
 
             {/* Fallback 404 */}
             <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-          </Suspense>
-        </DemoModalProvider>
-      </CurrencyProvider>
+            </Routes>
+            </Suspense>
+          </DemoModalProvider>
+        </CurrencyProvider>
+      </VisitorCountryProvider>
     </BrowserRouter>
   );
 }

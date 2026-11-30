@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from "react";
 import Icon from "../ui/Icon";
 import CustomSelect from "../ui/CustomSelect";
 import PhoneInput from "./PhoneInput";
+import { useVisitorCountry } from "../../context/VisitorCountryContext";
 import { validatePhoneNumber, FormValidators } from "../../utils/phoneUtils";
 import { submitEnquiry } from "../../services/enquiryService";
 
@@ -36,6 +37,7 @@ export function RequestDemoModal({
   defaultInterest = "",
   defaultEmail = "",
 }: RequestDemoModalProps) {
+  const { nameExamples } = useVisitorCountry();
   const [formData, setFormData] = useState({
     name: "",
     email: defaultEmail || "",
@@ -428,7 +430,7 @@ export function RequestDemoModal({
                   onChange={(e) => handleChange("name", e.target.value)}
                   onBlur={() => handleBlur("name")}
                   className={submitAttempted && errors.name ? "has-error" : ""}
-                  placeholder="e.g. Rahul Sharma"
+                  placeholder={nameExamples.fullName}
                   aria-invalid={Boolean(submitAttempted && errors.name)}
                   autoFocus
                 />

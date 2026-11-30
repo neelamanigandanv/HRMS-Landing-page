@@ -47,6 +47,14 @@ export const SUPPORTED_COUNTRIES: CountryInfo[] = [
     nationalLength: 10,
   },
   {
+    code: "CN",
+    name: "China",
+    dialCode: "+86",
+    flag: "🇨🇳",
+    placeholder: "138 0013 8000",
+    nationalLength: 11,
+  },
+  {
     code: "AE",
     name: "United Arab Emirates",
     dialCode: "+971",
@@ -150,7 +158,7 @@ export function detectUserCountry(): CountryInfo {
   }
 
   if (typeof window === "undefined") {
-    return SUPPORTED_COUNTRIES[1]; // default India
+    return getCountryByCode("IN");
   }
 
   try {
@@ -179,7 +187,7 @@ export function detectUserCountry(): CountryInfo {
       tz.startsWith("US/");
 
     if (isUsTimezone) {
-      return SUPPORTED_COUNTRIES[0]; // US
+      return getCountryByCode("US");
     }
 
     // 2. Detect Canada
@@ -192,7 +200,7 @@ export function detectUserCountry(): CountryInfo {
       tz.includes("Halifax") ||
       tz.startsWith("Canada/")
     ) {
-      return SUPPORTED_COUNTRIES[3]; // CA
+      return getCountryByCode("CA");
     }
 
     // 3. Detect India
@@ -203,38 +211,50 @@ export function detectUserCountry(): CountryInfo {
       lang === "hi" ||
       lang.startsWith("hi-")
     ) {
-      return SUPPORTED_COUNTRIES[1]; // IN
+      return getCountryByCode("IN");
+    }
+
+    // Detect China from its common timezone and simplified-Chinese locale
+    if (
+      tz === "Asia/Shanghai" ||
+      tz === "Asia/Chongqing" ||
+      tz === "Asia/Urumqi" ||
+      lang === "zh-cn" ||
+      lang === "zh-hans-cn"
+    ) {
+      const china = SUPPORTED_COUNTRIES.find((country) => country.code === "CN");
+      if (china) return china;
     }
 
     // 4. Detect United Kingdom
     if (tz === "Europe/London" || lang === "en-gb") {
-      return SUPPORTED_COUNTRIES[2]; // GB
+      return getCountryByCode("GB");
     }
 
     // 5. Detect Australia
     if (tz.startsWith("Australia/") || lang === "en-au") {
-      return SUPPORTED_COUNTRIES[5]; // AU
+      return getCountryByCode("AU");
     }
 
     // 6. Detect UAE
     if (tz === "Asia/Dubai") {
-      return SUPPORTED_COUNTRIES[4]; // AE
+      return getCountryByCode("AE");
     }
 
     // 7. Detect Singapore
     if (tz === "Asia/Singapore" || lang === "en-sg") {
-      return SUPPORTED_COUNTRIES[6]; // SG
+      return getCountryByCode("SG");
     }
 
     // 8. If browser language is en-US and not in India, default to US
     if (lang === "en-us" && !tz.includes("Kolkata") && !tz.includes("Calcutta")) {
-      return SUPPORTED_COUNTRIES[0]; // US
+      return getCountryByCode("US");
     }
 
     // Default to India for regional HRMS traffic
-    return SUPPORTED_COUNTRIES[1];
+    return getCountryByCode("IN");
   } catch {
-    return SUPPORTED_COUNTRIES[1];
+    return getCountryByCode("IN");
   }
 }
 
@@ -268,6 +288,13 @@ export function formatNationalNumber(digits: string, countryCode: string): strin
     // 98765 43210
     if (clean.length <= 5) return clean;
     return `${clean.slice(0, 5)} ${clean.slice(5, 10)}`;
+  }
+
+  if (countryCode === "CN") {
+    // 138 0013 8000
+    if (clean.length <= 3) return clean;
+    if (clean.length <= 7) return `${clean.slice(0, 3)} ${clean.slice(3)}`;
+    return `${clean.slice(0, 3)} ${clean.slice(3, 7)} ${clean.slice(7, 11)}`;
   }
 
   if (countryCode === "GB") {
@@ -323,7 +350,13 @@ export function validatePhoneNumber(
   // Resolve country: check prefix or parameter
   let country = countryCode ? getCountryByCode(countryCode) : null;
   if (!country) {
-    if (trimmed.startsWith("+1") || (trimmed.startsWith("1") && rawDigits.length === 11)) {
+    const prefixedCountry = SUPPORTED_COUNTRIES
+      .filter((supportedCountry) => trimmed.startsWith(supportedCountry.dialCode))
+      .sort((a, b) => b.dialCode.length - a.dialCode.length)[0];
+
+    if (prefixedCountry) {
+      country = prefixedCountry;
+    } else if (trimmed.startsWith("+1") || (trimmed.startsWith("1") && rawDigits.length === 11)) {
       country = getCountryByCode("US");
     } else if (trimmed.startsWith("+91") || (trimmed.startsWith("91") && rawDigits.length === 12)) {
       country = getCountryByCode("IN");
@@ -418,8 +451,8 @@ export const FormValidators = {
     if (trimmed.length < 2) {
       return "Name must be at least 2 characters";
     }
-    if (!/^[a-zA-Z\s.'-]+$/.test(trimmed)) {
-      return "Name can only contain letters and spaces";
+    if (!/^[\p{L}\p{M}\s.'’-]+$/u.test(trimmed)) {
+      return "Name can only contain letters, spaces, apostrophes, or hyphens";
     }
     return "";
   },

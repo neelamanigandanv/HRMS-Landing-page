@@ -9,8 +9,10 @@ import CtaButtonGroup from "../components/ui/CtaButtonGroup";
 import SectionHeading from "../components/ui/SectionHeading";
 import Icon, { IconName } from "../components/ui/Icon";
 import CustomSelect from "../components/ui/CustomSelect";
+import PhoneInput from "../components/common/PhoneInput";
 import { useDemoModal } from "../context/DemoModalContext";
 import { useCurrency } from "../context/CurrencyContext";
+import { useVisitorCountry } from "../context/VisitorCountryContext";
 import { submitEnquiry } from "../services/enquiryService";
 import { buildFAQSchema } from "../lib/schema";
 import FooterCTA from "../components/common/FooterCTA";
@@ -18,6 +20,7 @@ import MobileAppPromoSection from "../components/home/MobileAppPromoSection";
 import "../components/home/CorporateHero.css";
 
 export function DemoForm({ compact = false }: { compact?: boolean }) {
+  const { nameExamples } = useVisitorCountry();
   const [sent, setSent] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
@@ -36,7 +39,7 @@ export function DemoForm({ compact = false }: { compact?: boolean }) {
       case "name":
         if (!trimmed) return "Name is required";
         if (trimmed.length < 2) return "Enter your full name";
-        if (!/^[a-zA-Z\s.'-]+$/.test(trimmed)) return "Letters only";
+        if (!/^[\p{L}\p{M}\s.'’-]+$/u.test(trimmed)) return "Enter a valid name";
         return "";
       case "email":
         if (!trimmed) return "Work email is required";
@@ -221,7 +224,7 @@ export function DemoForm({ compact = false }: { compact?: boolean }) {
             onChange={(e) => handleChange("name", e.target.value)}
             onBlur={() => handleBlur("name")}
             className={submitAttempted && errors.name ? "has-error" : ""}
-            placeholder="Your full name"
+            placeholder={nameExamples.fullName}
             aria-invalid={Boolean(submitAttempted && errors.name)}
           />
           {submitAttempted && errors.name && (
@@ -249,14 +252,14 @@ export function DemoForm({ compact = false }: { compact?: boolean }) {
         </label>
         <label>
           <span>Phone</span>
-          <input
-            type="tel"
+          <PhoneInput
+            id="home-hero-phone"
+            name="phone"
             value={formData.phone}
-            onChange={(e) => handleChange("phone", e.target.value)}
+            onChange={(fullNumber) => handleChange("phone", fullNumber)}
             onBlur={() => handleBlur("phone")}
-            className={submitAttempted && errors.phone ? "has-error" : ""}
-            placeholder="+91 98765 43210"
-            aria-invalid={Boolean(submitAttempted && errors.phone)}
+            hasError={Boolean(submitAttempted && errors.phone)}
+            required
           />
           {submitAttempted && errors.phone && (
             <span className="field-error">

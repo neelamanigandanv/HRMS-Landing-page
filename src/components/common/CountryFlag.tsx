@@ -246,6 +246,37 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
           </svg>
         );
 
+      case "CN":
+        return (
+          <svg viewBox="0 0 640 480" width={width} height={height} className={className}>
+            <rect width="640" height="480" fill="#de2910" />
+            <path
+              fill="#ffde00"
+              d="m125 65 15 46 48 0-39 28 15 46-39-29-39 29 15-46-39-28h48z"
+            />
+            <path
+              fill="#ffde00"
+              d="M0-12 3.5-3.8 12-3.8 5 1.5 8 10 0 5-8 10-5 1.5-12-3.8-3.5-3.8z"
+              transform="translate(238 85) rotate(25)"
+            />
+            <path
+              fill="#ffde00"
+              d="M0-12 3.5-3.8 12-3.8 5 1.5 8 10 0 5-8 10-5 1.5-12-3.8-3.5-3.8z"
+              transform="translate(270 125) rotate(50)"
+            />
+            <path
+              fill="#ffde00"
+              d="M0-12 3.5-3.8 12-3.8 5 1.5 8 10 0 5-8 10-5 1.5-12-3.8-3.5-3.8z"
+              transform="translate(270 175) rotate(5)"
+            />
+            <path
+              fill="#ffde00"
+              d="M0-12 3.5-3.8 12-3.8 5 1.5 8 10 0 5-8 10-5 1.5-12-3.8-3.5-3.8z"
+              transform="translate(238 215) rotate(30)"
+            />
+          </svg>
+        );
+
       default:
         return (
           <svg viewBox="0 0 640 480" width={width} height={height} className={className}>

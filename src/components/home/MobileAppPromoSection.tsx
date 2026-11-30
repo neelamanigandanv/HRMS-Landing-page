@@ -71,7 +71,9 @@ export function MobileAppPromoSection() {
             </span>
 
             <h2 id="mobile-app-heading" className="mobile-promo-title">
-              Keep your whole team in sync,
+              <span className="mobile-promo-title-first">
+                Keep your whole team in sync,
+              </span>
               <span>wherever work happens.</span>
             </h2>
 
@@ -103,51 +105,27 @@ export function MobileAppPromoSection() {
               })}
             </div>
 
-            <div className="mobile-promo-store-row" aria-label="Find Zentilos in the app stores">
-              <a
-                className="mobile-store-img-btn"
-                href="https://apps.apple.com/us/search?term=Zentilos"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Search for Zentilos on the App Store"
-              >
+            <div className="mobile-promo-store-row" role="group" aria-label="Mobile app stores">
+              <span className="mobile-store-badge">
                 <img
                   src="/images/app-store-badge.svg"
-                  alt="Search the App Store"
+                  alt="Apple App Store badge"
                   width={138}
                   height={42}
                   loading="lazy"
                   decoding="async"
                 />
-              </a>
-              <a
-                className="mobile-store-img-btn"
-                href="https://play.google.com/store/search?q=Zentilos&c=apps"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Search for Zentilos on Google Play"
-              >
+              </span>
+              <span className="mobile-store-badge">
                 <img
                   src="/images/google-play-badge.svg"
-                  alt="Search Google Play"
+                  alt="Google Play badge"
                   width={146}
                   height={42}
                   loading="lazy"
                   decoding="async"
                 />
-              </a>
-              {/* <a
-                className="mobile-promo-app-btn"
-                href="https://play.google.com/store/search?q=Zentilos&c=apps"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Find the Zentilos app on Google Play"
-              >
-                <span className="mobile-promo-app-icon" aria-hidden="true">
-                  <Icon name="star" size={15} />
-                </span>
-                Zentilos App
-              </a> */}
+              </span>
             </div>
 
           </div>

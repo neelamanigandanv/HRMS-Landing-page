@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import PhoneInput from "@/components/common/PhoneInput";
 import { validatePhoneNumber } from "@/utils/phoneUtils";
 import { PartnerCategory } from "@/data/partnersData";
+import { useVisitorCountry } from "@/context/VisitorCountryContext";
 import { submitEnquiry } from "@/services/enquiryService";
 
 interface EnquiryFormProps {
@@ -23,6 +24,7 @@ interface FormValues {
 }
 
 export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialPartnerType = "reseller" }) => {
+  const { nameExamples } = useVisitorCountry();
   const [values, setValues] = useState<FormValues>({
     firstName: "",
     lastName: "",
@@ -255,7 +257,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialPartnerType = "
                         id="partner-first-name"
                         type="text"
                         className={`partner-input ${errors.firstName ? "has-error" : ""}`}
-                        placeholder="e.g. John"
+                        placeholder={nameExamples.firstName}
                         value={values.firstName}
                         onChange={(e) => {
                           setValues((prev) => ({ ...prev, firstName: e.target.value }));
@@ -279,7 +281,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialPartnerType = "
                         id="partner-last-name"
                         type="text"
                         className={`partner-input ${errors.lastName ? "has-error" : ""}`}
-                        placeholder="e.g. Doe"
+                        placeholder={nameExamples.lastName}
                         value={values.lastName}
                         onChange={(e) => {
                           setValues((prev) => ({ ...prev, lastName: e.target.value }));

@@ -4,10 +4,12 @@ import PageLayout from '@/components/layout/PageLayout';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import SEO from '@/components/layout/SEO';
+import { useVisitorCountry } from '@/context/VisitorCountryContext';
 import { SUPPORT_CONTACT_CONFIG } from '@/data/supportData';
 import { submitEnquiry } from '@/services/enquiryService';
 
 export default function ContactSalesPage() {
+  const { nameExamples } = useVisitorCountry();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -160,7 +162,7 @@ export default function ContactSalesPage() {
                       id="sales-name"
                       type="text"
                       required
-                      placeholder="e.g. Sarah Jenkins"
+                      placeholder={nameExamples.fullName}
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                       style={{
