@@ -183,7 +183,7 @@ export function ContactPage() {
                 </div>
                 <div className="contact-h-content">
                   <span className="contact-h-label">DIRECT PHONE HELPLINE</span>
-                  <span className="contact-h-main">+91 80-4122-8900</span>
+                  <span className="contact-h-main">+91 80-4200-6060</span>
                   <span className="contact-h-sub">Monday – Saturday: 9:00 AM – 7:00 PM IST</span>
                 </div>
                 <div className="contact-h-arrow">
