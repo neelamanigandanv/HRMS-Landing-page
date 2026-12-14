@@ -10,11 +10,12 @@ import siteConfiguration from './.figma/make/site.json' with { type: 'json' }
 export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
+  const base = process.env.FIGMA_PUBLIC_URL
+    ? `${process.env.FIGMA_PUBLIC_URL}/`
+    : (process.env.VITE_BASE_PATH || '/')
 
   return {
-    base: process.env.FIGMA_PUBLIC_URL
-      ? `${process.env.FIGMA_PUBLIC_URL}/`
-      : (process.env.VITE_BASE_PATH || '/'),
+    base,
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
@@ -22,6 +23,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      basePathAssetRewrite(base),
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
@@ -80,6 +82,33 @@ type FigmaSiteConfiguration = {
   }
   accessibility?: {
     addBypassLinks?: boolean
+  }
+}
+
+/** Rewrites hardcoded public/ asset paths (e.g. /images/...) when built for a subpath. */
+function basePathAssetRewrite(base: string): Plugin {
+  const normalized = base.endsWith('/') ? base : `${base}/`
+
+  const rewrite = (input: string) =>
+    input
+      .replace(/(["'(`])\/(images|og)\//g, `$1${normalized}$2/`)
+      .replace(/(["'(`])\/favicon\.png/g, `$1${normalized}favicon.png`)
+
+  return {
+    name: 'base-path-asset-rewrite',
+    transform(code, id) {
+      if (normalized === '/') return null
+      const cleanId = id.split('?')[0] ?? id
+      if (cleanId.includes('/node_modules/') || cleanId.includes('\\node_modules\\')) return null
+      if (!/\.(?:[jt]sx?|css)$/.test(cleanId)) return null
+
+      const next = rewrite(code)
+      return next === code ? null : { code: next, map: null }
+    },
+    transformIndexHtml(html) {
+      if (normalized === '/') return html
+      return rewrite(html)
+    },
   }
 }
 
