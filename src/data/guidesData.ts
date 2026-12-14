@@ -522,11 +522,6 @@ export const GUIDE_DETAILS_MAP: Record<string, GuideDetailModel> = {
     ],
     faqs: [
       {
-        id: "faq-0",
-        q: "Is PF mandatory for companies with under 20 employees?",
-        a: "No. The Employees' Provident Fund (EPF) Act mandates registration and contribution once an organization reaches 20 or more employees. Establishments with fewer than 20 staff can opt in voluntarily with employee consent.",
-      },
-      {
         id: "faq-1",
         q: "What happens if statutory filings are delayed past the 15th of the month?",
         a: "Late PF or ESI deposits attract penal damages under Section 14B ranging from 5% to 25% per annum, along with interest under Section 7Q at 12% per annum. Continued default also attracts personal liability for company directors.",

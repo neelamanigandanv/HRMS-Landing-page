@@ -1724,12 +1724,9 @@
   line-height: 1.7;
   color: #334155;
   margin: 0 0 12px 0;
-  border-left: 3px solid #004B49;
-  padding-left: 14px;
+  padding: 10px 14px;
   background: #F6F8F8;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  border-radius: 0 8px 8px 0;
+  border-radius: 8px;
 }
 
 .guide-faq-share-row {
@@ -1777,13 +1774,7 @@
 
 @media (max-width: 767px) {
   .guide-faq-answer {
-    border-left: none;
-    padding-left: 0;
-    border-radius: 8px;
-  }
-
-  .guide-faq-answer-block::before {
-    display: none;
+    padding: 10px 12px;
   }
 
   .keep-reading-handbooks-grid {

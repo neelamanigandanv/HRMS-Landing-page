@@ -45,7 +45,7 @@ export const faqCategories: FAQCategory[] = [
           "Zentilos is a modern, enterprise-grade Human Resource Management System (HRMS) built for fast-growing businesses and multi-branch organizations. It unifies attendance, statutory payroll, employee databases, leave management, and role-based workflows into a single intuitive cloud platform.",
         bullets: [
           "Centralized employee directory and digital document storage",
-          "Real-time biometric turnstile and mobile GPS geofenced attendance",
+          "Real-time mobile GPS geofenced attendance",
           "1-click statutory payroll processing with automated tax filings",
         ],
         learnMore: {
@@ -107,7 +107,7 @@ export const faqCategories: FAQCategory[] = [
         popular: true,
         question: "How much does it cost?",
         answer:
-          "Pricing is structured transparently on a per employee per month (PEPM) model based on the tier you choose (Standard, Professional, or Enterprise). You only pay for active employees on your roster each month [add your detail].",
+          "Pricing is structured transparently on a per employee per month (PEPM) model based on the tier you choose (Standard, Professional, or Enterprise). You only pay for active employees on your roster each month.",
         bullets: [
           "Predictable per-employee monthly or annual billing options",
           "Volume discounts available for enterprises with over 250+ employees",
@@ -130,7 +130,7 @@ export const faqCategories: FAQCategory[] = [
         category: "Pricing & Plans",
         question: "Are there setup or hidden charges?",
         answer:
-          "There are no hidden fees. Pricing is completely transparent. Onboarding, legacy data migration, and custom hardware biometric integration are scoped upfront with clear deliverables during your initial consultation [add your detail].",
+          "There are no hidden fees. Pricing is completely transparent. Onboarding, legacy data migration, and custom hardware biometric integration are scoped upfront with clear deliverables during your initial consultation.",
       },
       {
         id: "change-plan-later",
@@ -177,7 +177,7 @@ export const faqCategories: FAQCategory[] = [
         category: "Payroll & Compliance",
         question: "How are payslips and statutory reports generated?",
         answer:
-          "After finance approval via Maker-Checker validation, password-protected PDF payslips are generated instantly and published to employee self-service portals, mobile apps, and sent via encrypted email or WhatsApp [add your detail].",
+          "After finance approval via Maker-Checker validation, password-protected PDF payslips are generated instantly and published to employee self-service portals, mobile apps, and sent via encrypted email or WhatsApp.",
       },
       {
         id: "contract-labour-compliance",
@@ -338,7 +338,7 @@ export const faqCategories: FAQCategory[] = [
         category: "Integrations",
         question: "Which biometric devices, accounting tools and banks do you integrate with?",
         answer:
-          "Zentilos connects seamlessly with leading biometric hardware (eSSSL, ZKTeco, Matrix, Realtime), accounting software (Tally Prime, Zoho Books, QuickBooks, SAP), and corporate banking portals (ICICI, HDFC, RazorpayX) for direct salary payouts [add your detail].",
+          "Zentilos connects seamlessly with leading biometric hardware (eSSSL, ZKTeco, Matrix, Realtime), accounting software (Tally Prime, Zoho Books, QuickBooks, SAP), and corporate banking portals (ICICI, HDFC, RazorpayX) for direct salary payouts.",
         bullets: [
           "Pre-built Tally XML and Excel export for 1-click accounting journal entries",
           "Direct corporate bank disbursement file generation in standard NEFT/RTGS formats",
@@ -366,7 +366,7 @@ export const faqCategories: FAQCategory[] = [
         category: "Support & Training",
         question: "What support do I get and during what hours?",
         answer:
-          "All customers receive multi-channel support via live in-app chat, email, and ticket tracking during standard business hours [9:00 AM – 7:00 PM IST, Monday through Saturday]. Enterprise accounts receive 24/7 priority emergency response.",
+          "All customers receive multi-channel support via live in-app chat, email, and ticket tracking during standard business hours [9:00 AM – 7:00 PM IST, Monday to Saturday]. Enterprise accounts receive 24/7 priority emergency response.",
         bullets: [
           "Under 15-minute average response time on in-app chat during working hours",
           "Dedicated relationship manager for Professional and Enterprise plans",
@@ -389,7 +389,7 @@ export const faqCategories: FAQCategory[] = [
         category: "Support & Training",
         question: "How do I contact the team?",
         answer:
-          "You can reach out through our in-app help widget, by emailing [support@zentilos.com], or by scheduling a dedicated call with your assigned customer success specialist [add your detail].",
+          "You can reach out through our in-app help widget, by emailing [support@zentilos.com], or by scheduling a dedicated call with your assigned customer success specialist.",
         learnMore: {
           label: "Contact Zentilos Team",
           href: "/contact",
