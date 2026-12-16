@@ -64,7 +64,11 @@ export function GlossaryPage() {
 
     // Letter filter
     if (selectedLetter !== "All") {
-      list = list.filter((item) => item.letter.toUpperCase() === selectedLetter.toUpperCase());
+      const letter = selectedLetter.toUpperCase();
+      list = list.filter((item) => {
+        const term = (item.term || item.title || "").trim().toUpperCase();
+        return item.letter.toUpperCase() === letter && term.startsWith(letter);
+      });
     }
 
     return list;

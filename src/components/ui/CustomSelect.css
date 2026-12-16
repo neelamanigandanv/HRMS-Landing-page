@@ -22,7 +22,7 @@
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
   border-radius: 10px;
-  padding: 0 1rem;
+  padding: 0 1.1rem 0 1rem;
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -79,6 +79,8 @@
   justify-content: center;
   color: #004B49;
   flex-shrink: 0;
+  margin-right: 4px;
+  cursor: pointer;
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -94,8 +96,8 @@
   right: 0;
   z-index: 9999;
   background: #ffffff;
-  border: 1.5px solid #ebdcd5;
-  border-radius: 14px;
+  border: 1.5px solid #e6e8ea;
+  border-radius: 12px;
   box-shadow:
     0 16px 36px rgba(25, 23, 53, 0.12),
     0 4px 12px rgba(25, 23, 53, 0.04);
@@ -139,8 +141,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 12px;
-  border-radius: 9px;
+  padding: 10px 12px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s ease;
   color: #191735;
@@ -149,12 +151,12 @@
 }
 
 .custom-select-option:hover {
-  background-color: #F6F8F8;
+  background-color: #F2F7F7;
   color: #004B49;
 }
 
 .custom-select-option.is-selected {
-  background-color: #F6F8F8;
+  background-color: #EBF3F3;
   color: #004B49;
   font-weight: 600;
 }

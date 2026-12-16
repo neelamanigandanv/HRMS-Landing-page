@@ -1213,6 +1213,47 @@
   background: #fef2f2;
 }
 
+/* CustomSelect alignment/tone for partner form */
+.partner-track-select .custom-select-trigger {
+  height: 48px;
+  min-height: 48px;
+  border: 1px solid #ebdcd5;
+  border-radius: 10px;
+  padding: 0 1.15rem 0 1rem;
+  font-size: 0.925rem;
+  box-shadow: none;
+}
+
+.partner-track-select .custom-select-trigger:hover:not(:disabled) {
+  border-color: #d5c8c2;
+  background: #ffffff;
+}
+
+.partner-track-select.is-open .custom-select-trigger,
+.partner-track-select .custom-select-trigger:focus-visible {
+  border-color: #004B49;
+  box-shadow: 0 0 0 3px rgba(0, 75, 73, 0.12);
+}
+
+.partner-track-select .custom-select-caret {
+  margin-right: 6px;
+}
+
+.partner-track-select .custom-select-dropdown {
+  border: 1px solid #e6e8ea;
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.partner-track-select .custom-select-option {
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.partner-track-select .custom-select-option:hover {
+  background-color: #F2F7F7;
+}
+
 .partner-field-error {
   font-size: 0.75rem;
   font-weight: 600;

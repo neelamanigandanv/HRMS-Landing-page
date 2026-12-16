@@ -6,6 +6,7 @@ import { validatePhoneNumber } from "@/utils/phoneUtils";
 import { PartnerCategory } from "@/data/partnersData";
 import { useVisitorCountry } from "@/context/VisitorCountryContext";
 import { submitEnquiry } from "@/services/enquiryService";
+import CustomSelect from "@/components/ui/CustomSelect";
 
 interface EnquiryFormProps {
   initialPartnerType?: PartnerCategory;
@@ -404,21 +405,33 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialPartnerType = "
                       <label htmlFor="partner-type-select" className="partner-label">
                         Interested Partner Track <span className="partner-required">*</span>
                       </label>
-                      <select
+                      <CustomSelect
                         id="partner-type-select"
-                        className={`partner-select ${errors.partnerType ? "has-error" : ""}`}
+                        className="partner-track-select"
                         value={values.partnerType}
-                        onChange={(e) => {
-                          setValues((prev) => ({ ...prev, partnerType: e.target.value as PartnerCategory }));
+                        hasError={Boolean(errors.partnerType)}
+                        onChange={(val) => {
+                          setValues((prev) => ({ ...prev, partnerType: val as PartnerCategory }));
                           if (errors.partnerType) setErrors((prev) => ({ ...prev, partnerType: undefined }));
                         }}
-                        aria-invalid={!!errors.partnerType}
-                        aria-describedby={errors.partnerType ? "type-error" : undefined}
-                      >
-                        <option value="reseller">Reseller Partner (Full commercial distribution & VAR)</option>
-                        <option value="referral">Referral Partner (Client recommendations & revenue share)</option>
-                        <option value="technology">Technology Partner (API, biometric hardware & ERP integration)</option>
-                      </select>
+                        options={[
+                          {
+                            value: "reseller",
+                            label: "Reseller Partner",
+                            desc: "Full commercial distribution & VAR",
+                          },
+                          {
+                            value: "referral",
+                            label: "Referral Partner",
+                            desc: "Client recommendations & revenue share",
+                          },
+                          {
+                            value: "technology",
+                            label: "Technology Partner",
+                            desc: "API, biometric hardware & ERP integration",
+                          },
+                        ]}
+                      />
                       {errors.partnerType && (
                         <span id="type-error" className="partner-field-error" role="alert">
                           {errors.partnerType}
