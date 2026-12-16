@@ -83,7 +83,7 @@ const OUR_SERVICES: ServiceCard[] = [
   {
     image: "/images/att-hero-showcase.webp",
     title: "Attendance & Shifts",
-    desc: "Geofenced mobile punches, biometric sync, and automated shift rules built for multi-location accuracy.",
+    desc: "Geofenced mobile punches and automated shift rules built for multi-location accuracy.",
     href: "/features/attendance-management",
     icon: "attendance",
   },
